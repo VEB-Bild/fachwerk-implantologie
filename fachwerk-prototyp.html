@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fachwerk Implantologie — Struktur-Prototyp</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --muted:#6b6b6b; --line:#d8d8d8; --bg:#ffffff;
+    --accent:#3b5a4a; --accent-bg:#eef1ee; --note-bg:#f4f2ec; --note-ink:#7a6a4f;
+    --link:#2a4438;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55; font-size:16px;
+    padding-bottom:56px;
+  }
+  a{color:var(--link);}
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* header / nav */
+  header.site{border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:10;}
+  .brandrow{display:flex; align-items:center; justify-content:space-between; padding:14px 24px; max-width:760px; margin:0 auto;}
+  .brand{font-weight:700; font-size:15px; letter-spacing:.02em;}
+  .brand small{display:block; font-weight:400; color:var(--muted); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-top:2px;}
+  nav.mainnav{border-top:1px solid var(--line);}
+  nav.mainnav ul{list-style:none; display:flex; flex-wrap:wrap; gap:0; margin:0; padding:0 24px; max-width:760px; margin:0 auto;}
+  nav.mainnav a{
+    display:block; padding:10px 14px; text-decoration:none; color:var(--ink); font-size:14px;
+    border-bottom:2px solid transparent;
+  }
+  nav.mainnav a:hover{background:var(--accent-bg);}
+  nav.mainnav a.active{border-bottom-color:var(--accent); font-weight:700; color:var(--accent);}
+
+  .breadcrumb{font-size:12px; color:var(--muted); padding:10px 24px; max-width:760px; margin:0 auto; border-bottom:1px solid var(--line);}
+  .breadcrumb a{color:var(--muted); text-decoration:none;}
+  .breadcrumb a:hover{text-decoration:underline;}
+  .breadcrumb .sep{margin:0 6px; color:#bbb;}
+
+  main{padding:32px 0 60px;}
+
+  h1.page-title{font-size:26px; margin:0 0 6px;}
+  h2{font-size:19px; margin:34px 0 10px; color:var(--accent);}
+  h3.card-title{font-size:16px; margin:0 0 6px;}
+  .lead{color:var(--muted); font-size:15px; margin-bottom:24px;}
+
+  .imgph{
+    border:1px dashed #bbb; background:repeating-linear-gradient(45deg,#fafafa,#fafafa 10px,#f2f2f2 10px,#f2f2f2 20px);
+    color:#999; font-size:12px; text-align:center; padding:22px 10px; border-radius:4px; margin:10px 0 18px;
+  }
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:16px 0;}
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+
+  .card{border:1px solid var(--line); border-radius:6px; padding:16px; background:#fff;}
+  .card .num{display:inline-block; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:20px; padding:1px 8px; margin-bottom:8px;}
+  .card p{margin:0 0 10px; font-size:14px; color:#333;}
+  .card a.more{font-size:13px; font-weight:600; text-decoration:none;}
+  .card a.more:hover{text-decoration:underline;}
+
+  .cta-btn{
+    display:inline-block; margin-top:8px; padding:9px 16px; background:var(--accent); color:#fff;
+    text-decoration:none; border-radius:4px; font-size:14px; font-weight:600;
+  }
+  .cta-btn:hover{opacity:.9;}
+  .cta-btn.ghost{background:#fff; color:var(--accent); border:1px solid var(--accent);}
+
+  .faq{margin:14px 0;}
+  .faq .q{font-weight:700; font-size:14.5px; margin-top:12px;}
+  .faq .a{font-size:14.5px; color:#333; margin:2px 0 0;}
+
+  ul.plain{padding-left:20px; margin:8px 0;}
+  ul.plain li{margin-bottom:4px; font-size:15px;}
+  ol.plain{padding-left:20px; margin:8px 0;}
+  ol.plain li{margin-bottom:6px; font-size:15px;}
+
+  .note{background:var(--note-bg); color:var(--note-ink); border-radius:6px; padding:12px 14px; font-size:13.5px; margin:14px 0;}
+  .note b{color:var(--note-ink);}
+  .note .icon{margin-right:4px;}
+
+  .linknote{background:var(--accent-bg); border-radius:6px; padding:14px 16px; margin:18px 0;}
+  .linknote .lbl{font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:700; margin-bottom:8px;}
+  .linknote a{display:inline-block; margin:2px 8px 2px 0; font-size:14px; text-decoration:none; font-weight:600;}
+  .linknote a::after{content:" →"; }
+  .linknote.back a::before{content:"← "; }
+  .linknote.back a::after{content:"";}
+
+  hr.sep{border:none; border-top:1px solid var(--line); margin:34px 0;}
+
+  .backlink-top{font-size:13px; margin-bottom:18px; display:inline-block; text-decoration:none;}
+
+  .teamcard{display:flex; gap:12px; align-items:flex-start; border:1px solid var(--line); border-radius:6px; padding:12px; margin-bottom:10px;}
+  .teamcard .imgph{width:64px; height:64px; flex:0 0 64px; margin:0; padding:0; display:flex; align-items:center; justify-content:center; font-size:9px;}
+  .teamcard .info b{display:block; font-size:14.5px;}
+  .teamcard .info span{font-size:13px; color:var(--muted);}
+
+  .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0;}
+  .gallery .imgph{margin:0; padding:0; height:70px; display:flex; align-items:center; justify-content:center;}
+
+  footer.proto{
+    position:fixed; bottom:0; left:0; right:0; background:#1a1a1a; color:#eee; font-size:12px;
+    padding:8px 16px; display:flex; justify-content:space-between; align-items:center; z-index:20;
+  }
+  footer.proto span.tag{background:#3b5a4a; padding:2px 8px; border-radius:10px; font-size:11px;}
+  footer.proto code{color:#9fd; font-size:11px;}
+
+  .quickaccess{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 24px;}
+  .quickaccess span{border:1px solid var(--line); border-radius:20px; padding:6px 14px; font-size:13px; color:var(--muted);}
+
+  .usp-list{list-style:none; padding:0; margin:14px 0;}
+  .usp-list li{padding:6px 0 6px 22px; position:relative; font-size:15px;}
+  .usp-list li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brandrow">
+    <div class="brand">Fachwerk Implantologie<small>Struktur-Prototyp — keine visuelle Gestaltung</small></div>
+  </div>
+  <nav class="mainnav"><ul id="navlist"></ul></nav>
+</header>
+
+<div class="breadcrumb" id="breadcrumb"></div>
+
+<main class="wrap" id="app"></main>
+
+<footer class="proto">
+  <span><span class="tag">Klick-Prototyp</span> Struktur &amp; Navigation zum Durchklicken – Gestaltung folgt separat</span>
+  <code id="pageid"></code>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+
+const NAV = [
+  {id:'start', label:'Start'},
+  {id:'anliegen', label:'Ihre Anliegen'},
+  {id:'leistungen', label:'Unsere Leistungen'},
+  {id:'praxis', label:'Praxis & Team'},
+  {id:'patienteninfos', label:'Patienteninfos'},
+];
+
+const anliegen = [
+  {
+    id:'anliegen-1', num:1, title:'Sie haben Angst vor dem Zahnarztbesuch?',
+    teaser:'Sanfte Behandlung ohne Stress. Wir nehmen Ihre Angst ernst – mit schonenden Verfahren, beruhigenden Methoden und einem Team, das zuhört, bevor es behandelt.',
+    intro:'Sie haben schon lange keinen Zahnarzt mehr besucht, weil allein der Gedanke daran ein ungutes Gefühl auslöst? Damit sind Sie nicht allein – und genau deshalb ist der Umgang mit Angst bei uns kein Sonderfall, sondern Alltag.',
+    anders:'Wir nehmen uns Zeit, hören zu, bevor wir behandeln, und erklären jeden Schritt, bevor wir ihn tun. Für Menschen, denen das nicht reicht, bieten wir schonende, beruhigende Methoden an, mit denen auch größere Behandlungen entspannt möglich sind.',
+    faq:[
+      ['Muss ich beim ersten Termin gleich behandelt werden?','Nein. Auf Wunsch bieten wir Ihnen zunächst ein reines Kennenlerngespräch an, ganz ohne Behandlung und ohne Druck.'],
+      ['Kann ich jemanden mitbringen?','Selbstverständlich. Eine vertraute Person an Ihrer Seite ist jederzeit willkommen.'],
+      ['Kann ich die Behandlung auch schlafend verpassen?','Ja, das ist möglich. Wir besprechen mit Ihnen gemeinsam, welche Möglichkeit zu Ihnen passt.'],
+      ['Merkt man, dass ich Angst habe?','Wir sind darauf eingestellt und gehen ganz selbstverständlich darauf ein.'],
+      ['Kann ich jederzeit stoppen?','Ja. Vereinbaren Sie mit uns einfach ein Handzeichen – heben Sie die Hand, und wir pausieren sofort. Sie behalten während der gesamten Behandlung die Kontrolle.'],
+    ],
+    cta:'Unverbindliches Gespräch vereinbaren',
+    links:[{t:'leistungen-7', l:'Angstfreie Zahnmedizin & Narkosebehandlung'}, {t:'patienteninfos-4', l:'Sedierung & Angstpatienten (Patienteninfos)'}],
+  },
+  {
+    id:'anliegen-2', num:2, title:'Ihnen fehlen Zähne?',
+    teaser:'Feste Zähne, neues Lebensgefühl. Ob einzelner Zahn oder komplette Versorgung – wir finden die passende Lösung für Ihren Kiefer.',
+    intro:'Ob ein einzelner Zahn oder mehrere: Fehlende Zähne schränken nicht nur beim Essen ein, sondern oft auch das Selbstbewusstsein. Wir zeigen Ihnen, welche Lösung zu Ihrem Kiefer und zu Ihrem Alltag passt.',
+    anders:'Von der ersten Beratung bis zur fertigen Versorgung begleiten wir Sie persönlich. Unsere Materialien stammen aus einem deutschen Dentallabor. Wir sorgen dafür, dass Ihr neuer Zahnersatz nicht nur gut hält, sondern auch natürlich aussieht.',
+    faq:[
+      ['Passt ein Implantat auch bei mir, obwohl schon viel Knochen fehlt?','In den meisten Fällen ja. Wir prüfen das individuell und finden eine passende Lösung.'],
+      ['Wie lange dauert das, bis ich wieder feste Zähne habe?','Das hängt vom Befund ab. Wir besprechen mit Ihnen einen realistischen Zeitplan.'],
+      ['Was kostet das ungefähr?','Sie erhalten von uns eine transparente Kostenübersicht, bevor irgendetwas entschieden wird.'],
+    ],
+    cta:'Beratungstermin vereinbaren',
+    links:[{t:'leistungen-1', l:'Chirurgie & Implantologie'}, {t:'leistungen-2', l:'Prothetik'}, {t:'patienteninfos-3', l:'Behandlungsablauf Implantate (Patienteninfos)'}],
+  },
+  {
+    id:'anliegen-3', num:3, title:'Sie haben schlechte Zähne und Angst vorm Lächeln?',
+    teaser:'Ihr Lächeln, das begeistert. Veneers, Bleaching und feine ästhetische Korrekturen für ein Lächeln, das zu Ihnen passt.',
+    intro:'Vielleicht lächeln Sie schon lange nicht mehr richtig frei, weil Sie mit Ihren Zähnen hadern. Das lässt sich ändern – oft mit weniger Aufwand, als Sie denken.',
+    anders:'Ob kleine Korrektur oder umfassendere Veränderung: Wir schauen gemeinsam mit Ihnen, was zu Ihrem Gesicht und Ihrem Wunsch passt, statt Ihnen ein Schema vorzugeben.',
+    faq:[
+      ['Reicht Aufhellen oder brauche ich mehr?','Das besprechen wir gemeinsam in einer Beratung, ganz ohne Verkaufsdruck.'],
+      ['Sieht man, dass etwas gemacht wurde?','Nein, unser Ziel ist ein Ergebnis, das natürlich wirkt.'],
+      ['Hält das lange?','Mit guter Pflege ja. Wir beraten Sie dazu ausführlich.'],
+    ],
+    cta:'Lächeln-Beratung vereinbaren',
+    links:[{t:'leistungen-3', l:'Ästhetische Zahnmedizin'}, {t:'leistungen-4', l:'Zahnaufhellung „Beautiful Smile"'}],
+  },
+  {
+    id:'anliegen-4', num:4, title:'Sie wollen das Beste für Ihr Kind?',
+    teaser:'Zahngesundheit von Anfang an. Kindgerechte Prophylaxe und einfühlsame Betreuung – damit der erste Zahnarztbesuch keine Hürde ist.',
+    intro:'Der erste Zahnarztbesuch prägt oft, wie Ihr Kind sein Leben lang zum Zahnarzt geht. Uns ist wichtig, dass dieser erste Eindruck ein guter ist.',
+    anders:'Kindgerecht heißt bei uns: viel Geduld, kindgerechte Erklärungen und eine ruhige Atmosphäre, in der auch schüchterne Kinder ankommen können.',
+    faq:[
+      ['Ab welchem Alter sollte mein Kind das erste Mal zu Ihnen?','Gerne schon zum Kennenlernen, bevor überhaupt eine Behandlung ansteht.'],
+      ['Was, wenn mein Kind sich weigert?','Wir nehmen uns Zeit und zwingen nichts. Vertrauen darf wachsen.'],
+      ['Was gehört zur Vorsorge dazu?','Wir erklären Ihnen genau, was sinnvoll ist – nicht mehr und nicht weniger.'],
+    ],
+    cta:'Termin für Ihr Kind vereinbaren',
+    links:[{t:'leistungen-6', l:'Prophylaxe bei Kindern, Jugendlichen & Erwachsenen'}],
+  },
+  {
+    id:'anliegen-5', num:5, title:'Sie möchten eine zweite Meinung einholen?',
+    teaser:'Sicherheit vor der Entscheidung. Wir prüfen unabhängig, ob eine vorgeschlagene Behandlung sinnvoll ist – ehrlich und ohne Verkaufsdruck.',
+    intro:'Eine Behandlung wurde Ihnen vorgeschlagen, aber Sie sind sich nicht ganz sicher, ob sie wirklich die richtige für Sie ist? Eine unabhängige, zweite Einschätzung schafft Klarheit – ganz ohne, dass Sie sich dafür rechtfertigen müssen.',
+    anders:'Wir schauen uns Ihren Befund in Ruhe an, erklären Ihnen die Ausgangslage verständlich und sagen Ihnen ehrlich, ob wir die vorgeschlagene Behandlung ebenso sehen oder eine Alternative für sinnvoller halten.',
+    faq:[
+      ['Ist es unhöflich, eine zweite Meinung einzuholen?','Nein, das ist ein normaler und sinnvoller Schritt vor größeren Behandlungen.'],
+      ['Brauche ich alle Unterlagen von meiner bisherigen Praxis?','Hilfreich, aber kein Muss. Bei Bedarf führen wir auch eigene Diagnostik durch.'],
+      ['Was, wenn ich mich am Ende doch für die ursprüngliche Behandlung entscheide?','Völlig in Ordnung. Es geht um Ihre Sicherheit, nicht darum, unsere Meinung durchzusetzen.'],
+    ],
+    cta:'Zweitmeinung einholen',
+    links:[{t:'patienteninfos-2', l:'Beratung & Diagnostik (Patienteninfos)'}, {t:'leistungen', l:'passende Leistungsseiten (Übersicht)'}],
+  },
+  {
+    id:'anliegen-6', num:6, title:'Sie haben Zahnschmerzen und möchten Ihren Zahn retten?',
+    teaser:'Ihr Zahn bleibt, wo er hingehört. Mit moderner Wurzelbehandlung erhalten wir Ihren eigenen Zahn, statt ihn zu ziehen.',
+    intro:'Ein pochender oder empfindlicher Zahn muss nicht das Ende bedeuten. In vielen Fällen lässt sich der eigene Zahn erhalten, statt ihn zu ziehen.',
+    anders:'Mit einer modernen Wurzelkanalbehandlung entfernen wir die Entzündung schonend und weitgehend schmerzarm – Ihr eigener Zahn bleibt erhalten.',
+    faq:[
+      ['Tut eine Wurzelbehandlung weh?','Dank örtlicher Betäubung in der Regel nicht. Die Schmerzen entstehen meist vorher, durch die Entzündung selbst.'],
+      ['Kann ich danach normal essen?','Nach kurzer Schonzeit ja. Der Zahn kann anfangs empfindlich sein, das legt sich meist schnell.'],
+      ['Was, wenn der Zahn nicht mehr zu retten ist?','Dann besprechen wir gemeinsam die passende Alternative, zum Beispiel ein Implantat.'],
+    ],
+    cta:'Termin bei Zahnschmerzen vereinbaren',
+    links:[{t:'leistungen-5', l:'Wurzelkanalbehandlung'}],
+  },
+  {
+    id:'anliegen-7', num:7, title:'Ihre Prothese sitzt nicht mehr richtig?',
+    teaser:'Wieder festen Halt. Wir finden die passende Lösung, damit Ihre Prothese wieder sicher sitzt.',
+    intro:'Eine Prothese, die drückt, wackelt oder rutscht, schränkt den Alltag spürbar ein – dabei muss das nicht so bleiben.',
+    anders:'Wir prüfen, woran es liegt, und zeigen Ihnen Lösungen auf – von der einfachen Anpassung bis zur stabilen Verankerung mit Implantaten.',
+    faq:[
+      ['Muss ich gleich eine neue Prothese haben?','Nicht unbedingt. Oft hilft schon eine Anpassung oder Unterfütterung.'],
+      ['Was bringt eine Verankerung mit Implantaten?','Deutlich mehr Halt und Sicherheit beim Essen und Sprechen.'],
+      ['Ist das auch im höheren Alter noch möglich?','In den allermeisten Fällen ja. Wir prüfen das individuell mit Ihnen.'],
+    ],
+    cta:'Beratungstermin vereinbaren',
+    links:[{t:'leistungen-1', l:'Chirurgie & Implantologie'}, {t:'leistungen-2', l:'Prothetik'}],
+  },
+  {
+    id:'anliegen-8', num:8, title:'Sie möchten vorbeugen statt nur behandeln lassen?',
+    teaser:'Vorsorge statt Reparatur. Regelmäßige Prophylaxe erspart Ihnen oft größere Behandlungen.',
+    intro:'Gesunde Zähne beginnen oft nicht bei der Behandlung, sondern bei der Vorsorge. Regelmäßige Prophylaxe erspart Ihnen häufig größere Eingriffe.',
+    anders:'Wir nehmen uns Zeit für eine gründliche professionelle Zahnreinigung und geben Ihnen konkrete Tipps für zu Hause – verständlich statt belehrend.',
+    faq:[
+      ['Wie oft sollte ich zur professionellen Zahnreinigung?','In der Regel ein- bis zweimal im Jahr, individuell je nach Befund.'],
+      ['Merkt man Zahnfleischprobleme rechtzeitig von selbst?','Nicht immer. Deshalb schauen wir bei jeder Prophylaxe gezielt danach.'],
+      ['Lohnt sich das wirklich?','Ja – regelmäßige Vorsorge ist meist deutlich angenehmer und günstiger als spätere Behandlungen.'],
+    ],
+    cta:'Prophylaxe-Termin vereinbaren',
+    links:[{t:'leistungen-6', l:'Prophylaxe bei Kindern, Jugendlichen & Erwachsenen'}],
+  },
+  {
+    id:'anliegen-9', num:9, title:'Sie sind unsicher wegen der Kosten?',
+    teaser:'Klarheit vor der Entscheidung. Sie erhalten eine transparente Kostenübersicht, bevor irgendetwas beginnt.',
+    intro:'Bevor irgendetwas entschieden wird, möchten Sie wissen, worauf Sie sich einlassen – finanziell wie zeitlich. Das ist völlig verständlich.',
+    anders:'Sie erhalten von uns eine klare, verständliche Kostenübersicht, bevor eine Behandlung beginnt – ohne versteckte Positionen.',
+    faq:[
+      ['Bekomme ich einen schriftlichen Kostenvoranschlag?','Ja, selbstverständlich, bevor Sie sich entscheiden.'],
+      ['Gibt es Ratenzahlung?','Sprechen Sie uns an, wir finden gemeinsam eine passende Lösung.'],
+      ['Was übernimmt die Krankenkasse?','Das besprechen wir individuell mit Ihnen, je nach Behandlung und Kasse.'],
+    ],
+    cta:'Kostenberatung vereinbaren',
+    links:[{t:'patienteninfos-5', l:'Kosten & Finanzierung (Patienteninfos)'}],
+  },
+];
+
+const leistungen = [
+  {
+    id:'leistungen-1', num:1, title:'Chirurgie & Implantologie',
+    intro:'Ob ein einzelner fehlender Zahn oder eine umfassendere Versorgung: Mit modernen Implantaten schaffen wir eine feste, langfristige Lösung für Ihren Kiefer. Wir planen jede Behandlung sorgfältig und individuell – auf Basis präziser Voruntersuchungen und in enger Abstimmung mit Ihnen.',
+    items:['Implantologische Beratung und Therapie','Einzelzahnimplantat','Versorgung bei mehreren fehlenden Zähnen','Feste Zähne an einem Tag (falls fachlich/organisatorisch passend – bitte mit Praxis abstimmen)','Implantate bei wenig Kieferknochen (Knochenaufbau, Sinuslift)','Prothesenstabilisierung mit Implantaten','Präzise Voruntersuchung und Behandlungsplanung','Implantate aus Zirkonoxid und Titan','Festsitzender Zahnersatz auf Implantaten'],
+    from:[{t:'anliegen-2', l:'Ihnen fehlen Zähne?'}, {t:'anliegen-7', l:'Ihre Prothese sitzt nicht mehr richtig?'}],
+  },
+  {
+    id:'leistungen-2', num:2, title:'Prothetik',
+    intro:'Ob herausnehmbar oder festsitzend: Wir finden die Versorgung, die zu Ihrem Kiefer, Ihrem Alltag und Ihrem Anspruch an Ästhetik passt – gefertigt in einem deutschen Dentallabor.',
+    items:['Herausnehmbarer Zahnersatz','Festsitzender Zahnersatz','Individuelle Versorgungskonzepte'],
+    from:[{t:'anliegen-2', l:'Ihnen fehlen Zähne?'}, {t:'anliegen-7', l:'Ihre Prothese sitzt nicht mehr richtig?'}],
+  },
+  {
+    id:'leistungen-3', num:3, title:'Ästhetische Zahnmedizin',
+    intro:'Ein Lächeln, das zu Ihnen passt: Mit feinen ästhetischen Korrekturen sorgen wir für ein natürlich wirkendes Ergebnis – ohne dass man sieht, dass etwas gemacht wurde.',
+    items:['Veneers','Zahnschmuck'],
+    from:[{t:'anliegen-3', l:'Sie haben schlechte Zähne und Angst vorm Lächeln?'}],
+  },
+  {
+    id:'leistungen-4', num:4, title:'Zahnaufhellung „Beautiful Smile"',
+    intro:'Strahlend weißere Zähne in kurzer Zeit: Mit dem zertifizierten „Beautiful Smile"-System hellen wir Ihre Zähne schonend auf – mit sofort sichtbarem Ergebnis.',
+    items:['Zahnaufhellung mit dem „Beautiful Smile"-System – zertifiziertes, schonendes Aufhellungssystem mit sofort sichtbarem Ergebnis in kurzer Behandlungszeit'],
+    from:[{t:'anliegen-3', l:'Sie haben schlechte Zähne und Angst vorm Lächeln?'}],
+  },
+  {
+    id:'leistungen-5', num:5, title:'Wurzelkanalbehandlung',
+    intro:'Ihr eigener Zahn ist es wert, erhalten zu werden. Mit modernen, schonenden Verfahren behandeln wir Entzündungen im Zahninneren und am Zahn und erhalten ihn so oft, statt ihn zu ziehen.',
+    items:['Moderne Verfahren zur Zahnerhaltung'],
+    from:[{t:'anliegen-6', l:'Sie haben Zahnschmerzen und möchten Ihren Zahn retten?'}],
+  },
+  {
+    id:'leistungen-6', num:6, title:'Prophylaxe bei Kindern, Jugendlichen & Erwachsenen',
+    intro:'Vorbeugen statt nur behandeln: Mit regelmäßiger Prophylaxe erhalten Sie Ihre Zahngesundheit – von den ersten Milchzähnen bis ins hohe Alter.',
+    items:['Versiegelung kariesfreier Zähne (auch Milchzähne)','Zahnputzübungen für Kinder','Professionelle Zahnreinigung für Erwachsene'],
+    from:[{t:'anliegen-4', l:'Sie wollen das Beste für Ihr Kind?'}, {t:'anliegen-8', l:'Sie möchten vorbeugen statt nur behandeln lassen?'}],
+  },
+  {
+    id:'leistungen-7', num:7, title:'Angstfreie Zahnmedizin & Narkosebehandlung',
+    intro:'Angst darf kein Grund sein, notwendige Behandlungen aufzuschieben. Wir bieten Ihnen schonende, beruhigende Methoden, mit denen auch größere Eingriffe entspannt möglich sind.',
+    items:['Laserbehandlung','Moderne Möglichkeiten der Beruhigung/Betäubung für Angstpatienten und Kinder'],
+    from:[{t:'anliegen-1', l:'Sie haben Angst vor dem Zahnarztbesuch?'}],
+  },
+];
+
+const patienteninfos = [
+  {
+    id:'patienteninfos-1', num:1, title:'Der Weg zu schönen Zähnen',
+    intro:'Ob Beratung, Behandlung oder Nachsorge: Wir begleiten Sie Schritt für Schritt – transparent und gut informiert, damit Sie jederzeit wissen, was als Nächstes kommt.',
+    ol:['Erstberatung – wir lernen uns kennen, Sie schildern Ihr Anliegen','Diagnostik & Planung – wir verschaffen uns ein genaues Bild und erstellen einen individuellen Behandlungsplan','Kostenklarheit – wir erstellen einen transparenten Kostenplan, beraten zu Abrechnungsmöglichkeiten und Sie entscheiden, ob Sie unsere Behandlung möchten','Behandlung – Schritt für Schritt, in Ihrem Tempo','Nachsorge – wir begleiten Sie auch nach der Behandlung'],
+  },
+  {
+    id:'patienteninfos-2', num:2, title:'Beratung & Diagnostik',
+    intro:'In einem ausführlichen Erstgespräch lernen wir Ihre Wünsche und Ihre Ausgangssituation kennen. Mit präzisen Untersuchungen verschaffen wir uns ein genaues Bild und erstellen gemeinsam mit Ihnen einen individuellen Behandlungsplan – verständlich erklärt, ohne dass Sie sich vorher einlesen müssen.',
+    from:[{t:'anliegen-5', l:'Sie möchten eine zweite Meinung einholen?'}],
+  },
+  {
+    id:'patienteninfos-3', num:3, title:'Behandlungsablauf Implantate',
+    intro:'Von der OP bis zur fertigen Versorgung – wir erklären Ihnen jeden Schritt, bevor er passiert.',
+    ul:['OP-Termin','Einheilphase','Versorgung mit dem fertigen Zahnersatz'],
+    from:[{t:'anliegen-2', l:'Ihnen fehlen Zähne?'}],
+  },
+  {
+    id:'patienteninfos-4', num:4, title:'Sedierung & Angstpatienten',
+    intro:'Angst darf kein Grund sein, notwendige Behandlungen aufzuschieben. Hier erfahren Sie, was Sie praktisch vor und während einer Behandlung mit Beruhigung oder Betäubung erwartet.',
+    placeholderNote:'Konkrete Vorbereitungshinweise mit Praxisteam abstimmen, z. B. Nüchternheitsregeln, Abholung nach der Behandlung.',
+    from:[{t:'anliegen-1', l:'Sie haben Angst vor dem Zahnarztbesuch?'}],
+    cross:{t:'leistungen-7', l:'Angstfreie Zahnmedizin & Narkosebehandlung (fachliche Details)'},
+  },
+  {
+    id:'patienteninfos-5', num:5, title:'Kosten & Finanzierung',
+    intro:'Bevor irgendetwas entschieden wird, erhalten Sie von uns eine klare, verständliche Kostenübersicht – ohne versteckte Positionen.',
+    ul:['Transparenter, schriftlicher Kostenvoranschlag vor Behandlungsbeginn','Individuelle Abstimmung, was die Krankenkasse übernimmt','Ratenzahlung auf Anfrage möglich'],
+    from:[{t:'anliegen-9', l:'Sie sind unsicher wegen der Kosten?'}],
+  },
+  {
+    id:'patienteninfos-6', num:6, title:'Terminvereinbarung',
+    intro:'Rufen Sie uns an oder schreiben Sie uns eine E-Mail – wir finden gemeinsam einen passenden Termin für Sie.',
+    ul:['Telefon: [Nummer einfügen]','E-Mail: [Adresse einfügen]'],
+  },
+  {
+    id:'patienteninfos-7', num:7, title:'Anfahrt & Barrierefreiheit',
+    intro:'Im Herzen von Tangermünde: Unsere Praxis erreichen Sie bequem und barrierefrei.',
+    ul:['Adresse [Platzhalter]','Barrierefreier, stufenloser Zugang vom Hof','Parkplatz direkt vor der Tür','Ggf. Anfahrtsskizze/Karte einbinden'],
+  },
+  {
+    id:'patienteninfos-8', num:8, title:'Häufige Fragen (FAQ)',
+    placeholderNote:'Die folgenden Antworten sind allgemein gehalten und müssen vor Veröffentlichung fachlich vom Praxisteam geprüft werden.',
+    faq:[
+      ['Wie vereinbare ich einen Termin?','Am einfachsten telefonisch oder per E-Mail, wir melden uns zeitnah bei Ihnen zurück.'],
+      ['Was muss ich vor einer OP beachten?','Das besprechen wir im Vorfeld individuell mit Ihnen, damit Sie bestens vorbereitet sind. [Platzhalter: konkrete Vorgaben]'],
+      ['Was muss ich nach einer Implantation beachten?','Sie erhalten von uns konkrete Verhaltenshinweise für die Zeit nach dem Eingriff. [Platzhalter: konkrete Vorgaben]'],
+      ['Wie verhalte ich mich nach einer Zahnextraktion?','Wir geben Ihnen dazu direkt nach der Behandlung persönliche Hinweise. [Platzhalter: konkrete Vorgaben]'],
+      ['Wie verhalte ich mich nach einer Wurzelbehandlung?','Auch hierzu erklären wir Ihnen im Anschluss an die Behandlung alles Wichtige. [Platzhalter: konkrete Vorgaben]'],
+      ['Muss ich vor einer Sedierung/Narkose nüchtern sein?','Ja, dazu gelten bestimmte Regeln, die wir vor Ihrem Termin genau mit Ihnen besprechen. [Platzhalter: konkrete Vorgaben]'],
+    ],
+  },
+  {
+    id:'patienteninfos-9', num:9, title:'Formulare zum Download',
+    intro:'Damit Ihr Termin reibungslos abläuft, können Sie sich schon vorab in Ruhe informieren.',
+    ul:['Anamnesebogen / Gesundheitsfragen','Anmeldebogen / Stammdatenblatt','Einwilligungserklärung (z. B. DSGVO, Röntgen, Narkose/Sedierung)','Aufklärungsbogen (Lokalanästhesie, Lachgas, Sedierung, Vollnarkose)'],
+    placeholderNote:'Alle Dokumente sind Platzhalter, echte Formulare als PDF vom Kunden erforderlich.',
+  },
+];
+
+/* ============ HELPERS ============ */
+
+function byId(list, hashId){ return list.find(x => x.id === hashId); }
+
+function linkNoteHTML(title, arr, cls){
+  if(!arr || !arr.length) return '';
+  return `<div class="linknote ${cls||''}"><div class="lbl">${title}</div>${arr.map(x=>`<a href="#${x.t}">${x.l}</a>`).join('')}</div>`;
+}
+
+function faqHTML(faq){
+  if(!faq) return '';
+  return `<div class="faq">` + faq.map(([q,a])=>`<div class="q">„${q}"</div><p class="a">${a}</p>`).join('') + `</div>`;
+}
+
+/* ============ PAGE RENDERERS ============ */
+
+function renderStart(){
+  return `
+    <h1 class="page-title">Feste Zähne. Schönes Lächeln. Keine Angst.</h1>
+    <p class="lead">Ihre Spezialisten für Implantologie, Chirurgie und angstfreie Zahnmedizin in der nördlichen Altmark – für Patienten von 3 bis 90 Jahren.</p>
+    <div class="imgph">[Bildbereich – Hero-Foto, vom Kunden]</div>
+    <a class="cta-btn" href="#">Termin vereinbaren</a>
+    <a class="cta-btn ghost" href="#anliegen">Was ist Ihr Anliegen?</a>
+
+    <h2>Begrüßung & Einleitung</h2>
+    <p>Ob ein einzelner fehlender Zahn, mehrere Implantate oder die erste Prophylaxe für Ihr Kind: Beim ZMVZ Gohr & Kollegin sind Sie in erfahrenen Händen. Wir sind Spezialisten für Chirurgie, Implantologie und Prothetik in der nördlichen Altmark und verbinden präzise, moderne Untersuchungsmethoden und hochwertige Materialien – gefertigt in einem deutschen Dentallabor – mit einer Behandlung, die vor allem eines im Blick hat: Ihr Wohlbefinden.</p>
+    <p>Wir bilden uns regelmäßig fort, nehmen uns Zeit für Ihre individuelle Beratung und begleiten Sie einfühlsam durch jeden Schritt Ihrer Behandlung – ganz gleich, ob Sie selbstbewusst zu uns kommen oder mit Angst vor Zahnärzten zu kämpfen haben. Für alle Generationen, von den ersten Milchzähnen bis zum Zahnersatz im hohen Alter.</p>
+
+    <h2>„Ihre Anliegen" — Teaser-Kacheln</h2>
+    <div class="note"><span class="icon">📝</span>Emotionaler statt fachlicher Einstieg. Jede Kachel führt zum passenden Artikel unter „Ihre Anliegen".</div>
+    <div class="grid">
+      ${anliegen.slice(0,5).map(a => `
+        <div class="card">
+          <span class="num">${a.num}</span>
+          <h3 class="card-title">${a.title}</h3>
+          <p>${a.teaser}</p>
+          <a class="more" href="#${a.id}">Mehr erfahren →</a>
+        </div>`).join('')}
+    </div>
+
+    <h2>Vertrauenselemente / USPs</h2>
+    <ul class="usp-list">
+      <li>Spezialisiert auf Chirurgie, Implantologie, Prothetik und Narkosebehandlung</li>
+      <li>Hochwertige Materialien aus einem deutschen Dentallabor</li>
+      <li>Ständige, regelmäßige Fortbildung von Arzt und Team</li>
+      <li>Barrierefreier, stufenloser Zugang vom Hof</li>
+      <li>Parkplatz direkt vor der Tür</li>
+      <li>Sehr gute Bewertungen [Platzhalter: aktuelle Google-Sternebewertung/Anzahl]</li>
+    </ul>
+
+    <h2>Patientenstimmen (Teaser)</h2>
+    <div class="note"><span class="icon">📝</span>Platzhalter — echte, freigegebene Zitate vom Kunden erforderlich. Ohne Freigabe lassen wir diesen Block in der ersten Version weg.</div>
+
+    <h2>Schnellzugriffe</h2>
+    <div class="quickaccess">
+      <span>Feste Zähne & Implantate</span><span>Ästhetik & schönes Lächeln</span><span>Ablauf der Behandlung</span>
+    </div>
+
+    <h2>Aktuelle Hinweise (dynamischer Banner/Störer)</h2>
+    <ul class="plain"><li>Kurzfristige OP-Tage</li><li>Urlaubs- und Weihnachtszeiten</li></ul>
+    <div class="note"><span class="icon">📝</span>Muss regelmäßig durch Praxis oder VEB-Bild gepflegt werden.</div>
+
+    <h2>Standort- & Terminvorteile</h2>
+    <p>Flexible Terminvergabe. Im Herzen von Tangermünde. Barrierefreier Zugang direkt vom Hof, ganz ohne Stufen. Und keine Parkplatzsuche: Sie parken direkt vor unserer Tür.</p>
+  `;
+}
+
+function renderAnliegenOverview(){
+  return `
+    <h1 class="page-title">Ihre Anliegen</h1>
+    <p class="lead">Emotionaler, bedürfnisorientierter Einstieg statt Fachbegriffe. Jeder Artikel verlinkt am Ende zurück zu den passenden Leistungen bzw. Patienteninfos für alle Details.</p>
+    <div class="grid">
+      ${anliegen.map(a => `
+        <div class="card">
+          <span class="num">${a.num}</span>
+          <h3 class="card-title">${a.title}</h3>
+          <p>${a.teaser}</p>
+          <a class="more" href="#${a.id}">Artikel lesen →</a>
+        </div>`).join('')}
+    </div>
+    <div class="note"><span class="icon">📝</span>Offen: Sollen alle 9 Anliegen als gleichwertige Kacheln erscheinen, oder ist eine Gruppierung/Priorisierung sinnvoll (z. B. Akkordeon)?</div>
+  `;
+}
+
+function renderAnliegenDetail(a){
+  return `
+    <a class="backlink-top" href="#anliegen">← Zurück zu Ihre Anliegen (Übersicht)</a>
+    <h1 class="page-title">${a.title}</h1>
+    <p>${a.intro}</p>
+    <h2>Was wir anders machen</h2>
+    <p>${a.anders}</p>
+    <h2>Typische Fragen</h2>
+    ${faqHTML(a.faq)}
+    <a class="cta-btn" href="#">${a.cta}</a>
+    ${linkNoteHTML('Weiterführend zu diesem Anliegen', a.links, '')}
+  `;
+}
+
+function renderLeistungenOverview(){
+  return `
+    <h1 class="page-title">Unsere Leistungen</h1>
+    <p class="lead">Diese Seite liefert die medizinischen Details zu den Themen, die auf „Ihre Anliegen" emotional eingeführt werden. Jede Kategorie hat eine eigene Unterseite.</p>
+    <div class="grid">
+      ${leistungen.map(l => `
+        <div class="card">
+          <span class="num">${l.num}</span>
+          <h3 class="card-title">${l.title}</h3>
+          <a class="more" href="#${l.id}">Details ansehen →</a>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function renderLeistungenDetail(l){
+  return `
+    <a class="backlink-top" href="#leistungen">← Zurück zu Unsere Leistungen (Übersicht)</a>
+    <h1 class="page-title">${l.title}</h1>
+    <p>${l.intro}</p>
+    <h2>Leistungen</h2>
+    <ul class="plain">${l.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    ${linkNoteHTML('Sie kommen von', l.from, 'back')}
+  `;
+}
+
+function renderPraxis(){
+  return `
+    <h1 class="page-title">Praxis & Team</h1>
+    <p class="lead">Hinter jeder Behandlung steht ein Team, das sich regelmäßig fortbildet und Ihnen mit Erfahrung, Sorgfalt und Empathie begegnet. Lernen Sie uns und unsere Praxis kennen.</p>
+
+    <h2>1. Team</h2>
+    <p>Sicher interessiert Sie, wem Sie Ihre Zahngesundheit in die Hände legen. Bei uns sind das ein eingespieltes Team aus Zahnärzt:innen, Assistenz und Prophylaxe-Fachkräften – jede Behandlung wird von mehreren erfahrenen Händen getragen.</p>
+    <div class="teamcard"><div class="imgph">Foto</div><div class="info"><b>Andreas Gohr</b><span>Zahnarzt, Geschäftsführung — Chirurgie / Implantologie / Prothetik / Narkosebehandlung [Kurzprofil erforderlich]</span></div></div>
+    <div class="teamcard"><div class="imgph">Foto</div><div class="info"><b>Kollegin [Name einfügen]</b><span>Zahnärztin — Wurzelkanalbehandlung, Kinderzahnheilkunde, Prophylaxe [Kurzprofil erforderlich]</span></div></div>
+    <div class="teamcard"><div class="imgph">Foto</div><div class="info"><b>Assistenzteam</b><span>[Kurzvorstellung, sofern gewünscht]</span></div></div>
+    <div class="teamcard"><div class="imgph">Foto</div><div class="info"><b>Prophylaxe-Team</b><span>[Kurzvorstellung, sofern gewünscht]</span></div></div>
+    <div class="note"><span class="icon">📝</span>Umfang und Tiefe der Einzelvorstellungen mit Praxis abstimmen.</div>
+
+    <h2>2. Praxis & Philosophie</h2>
+    <p>Zahnmedizin ist für uns mehr als Technik – sie beginnt mit Zuhören. Wir nehmen uns Zeit für Ihre Fragen, erklären Behandlungsschritte verständlich und begleiten Sie mit Geduld, ganz gleich, ob Sie selbstbewusst zu uns kommen oder mit Ängsten zu kämpfen haben.</p>
+    <ul class="plain">
+      <li>Individuelle Beratung statt Schema-Behandlung</li>
+      <li>Angstnehmender, einfühlsamer Umgang für alle Generationen</li>
+      <li>Hochwertige Materialien und Werkzeuge</li>
+      <li>Ständige, regelmäßige Fortbildung des gesamten Teams, um auf dem neuesten Stand zu bleiben</li>
+    </ul>
+
+    <h2>3. Technologie & Ausstattung</h2>
+    <p>Moderne Diagnostik und sorgfältige Planung sind die Grundlage jeder guten Behandlung – bei uns ebenso wie eine ruhige, angenehme Atmosphäre in unseren Behandlungsräumen.</p>
+    <div class="note"><span class="icon">📝</span>Praxisausstattung mit Kunde final abstimmen, bevor Details genannt werden.</div>
+
+    <h2>4. Praxisrundgang</h2>
+    <p>Ein erster Eindruck von unseren Räumen, ganz bequem von zu Hause aus.</p>
+    <div class="gallery"><div class="imgph">Raum 1</div><div class="imgph">Raum 2</div><div class="imgph">Raum 3</div></div>
+    <div class="note"><span class="icon">📝</span>Optional laut Konzept: 360°-Rundgang – Kosten dem Kunden anbieten, falls gewünscht.</div>
+  `;
+}
+
+function renderPatienteninfos(){
+  const s = id => byId(patienteninfos, id);
+  const p1=s('patienteninfos-1'), p2=s('patienteninfos-2'), p3=s('patienteninfos-3'), p4=s('patienteninfos-4'),
+        p5=s('patienteninfos-5'), p6=s('patienteninfos-6'), p7=s('patienteninfos-7'), p8=s('patienteninfos-8'), p9=s('patienteninfos-9');
+
+  return `
+    <h1 class="page-title">Patienteninfos</h1>
+    <p class="lead">Damit Sie bestens vorbereitet sind: Hier finden Sie alle praktischen Informationen rund um Ihren Besuch bei uns – von der Anfahrt bis zum Ablauf Ihrer Behandlung.</p>
+
+    <h2 id="patienteninfos-1">1. ${p1.title}</h2>
+    <p>${p1.intro}</p>
+    <ol class="plain">${p1.ol.map(i=>`<li>${i}</li>`).join('')}</ol>
+
+    <h2 id="patienteninfos-2">2. ${p2.title}</h2>
+    <p>${p2.intro}</p>
+    ${linkNoteHTML('Sie kommen von', p2.from, 'back')}
+
+    <h2 id="patienteninfos-3">3. ${p3.title}</h2>
+    <p>${p3.intro}</p>
+    <ul class="plain">${p3.ul.map(i=>`<li>${i}</li>`).join('')}</ul>
+    ${linkNoteHTML('Sie kommen von', p3.from, 'back')}
+
+    <h2 id="patienteninfos-4">4. ${p4.title}</h2>
+    <p>${p4.intro}</p>
+    <div class="note"><span class="icon">📝</span>${p4.placeholderNote}</div>
+    ${linkNoteHTML('Sie kommen von', p4.from, 'back')}
+    ${linkNoteHTML('Fachliche Details', [p4.cross], '')}
+
+    <h2 id="patienteninfos-5">5. ${p5.title}</h2>
+    <p>${p5.intro}</p>
+    <ul class="plain">${p5.ul.map(i=>`<li>${i}</li>`).join('')}</ul>
+    ${linkNoteHTML('Sie kommen von', p5.from, 'back')}
+
+    <h2 id="patienteninfos-6">6. ${p6.title}</h2>
+    <p>${p6.intro}</p>
+    <ul class="plain">${p6.ul.map(i=>`<li>${i}</li>`).join('')}</ul>
+
+    <h2 id="patienteninfos-7">7. ${p7.title}</h2>
+    <p>${p7.intro}</p>
+    <ul class="plain">${p7.ul.map(i=>`<li>${i}</li>`).join('')}</ul>
+
+    <h2 id="patienteninfos-8">8. ${p8.title}</h2>
+    <div class="note"><span class="icon">📝</span>${p8.placeholderNote}</div>
+    ${faqHTML(p8.faq)}
+
+    <h2 id="patienteninfos-9">9. ${p9.title}</h2>
+    <p>${p9.intro}</p>
+    <ul class="plain">${p9.ul.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <div class="note"><span class="icon">📝</span>${p9.placeholderNote}</div>
+  `;
+}
+
+/* ============ BREADCRUMBS ============ */
+
+function breadcrumbFor(hash){
+  const trail = [{l:'Start', h:'start'}];
+  if(hash === 'start') return trail;
+  if(hash === 'anliegen'){ trail.push({l:'Ihre Anliegen'}); return trail; }
+  if(hash.startsWith('anliegen-')){
+    trail.push({l:'Ihre Anliegen', h:'anliegen'});
+    const a = byId(anliegen, hash); if(a) trail.push({l:a.title});
+    return trail;
+  }
+  if(hash === 'leistungen'){ trail.push({l:'Unsere Leistungen'}); return trail; }
+  if(hash.startsWith('leistungen-')){
+    trail.push({l:'Unsere Leistungen', h:'leistungen'});
+    const l = byId(leistungen, hash); if(l) trail.push({l:l.title});
+    return trail;
+  }
+  if(hash === 'praxis'){ trail.push({l:'Praxis & Team'}); return trail; }
+  if(hash === 'patienteninfos' || hash.startsWith('patienteninfos-')){
+    trail.push({l:'Patienteninfos', h:'patienteninfos'});
+    if(hash.startsWith('patienteninfos-')){
+      const p = byId(patienteninfos, hash); if(p) trail.push({l:p.title});
+    }
+    return trail;
+  }
+  return trail;
+}
+
+/* ============ ROUTER ============ */
+
+function topLevelOf(hash){
+  if(hash === 'start') return 'start';
+  if(hash.startsWith('anliegen')) return 'anliegen';
+  if(hash.startsWith('leistungen')) return 'leistungen';
+  if(hash === 'praxis') return 'praxis';
+  if(hash.startsWith('patienteninfos')) return 'patienteninfos';
+  return 'start';
+}
+
+function renderNav(activeTop){
+  const ul = document.getElementById('navlist');
+  ul.innerHTML = NAV.map(n => `<li><a href="#${n.id}" class="${n.id===activeTop?'active':''}">${n.label}</a></li>`).join('');
+}
+
+function renderBreadcrumb(hash){
+  const trail = breadcrumbFor(hash);
+  document.getElementById('breadcrumb').innerHTML = trail.map((t,i) =>
+    (t.h ? `<a href="#${t.h}">${t.l}</a>` : `<span>${t.l}</span>`) + (i < trail.length-1 ? '<span class="sep">/</span>' : '')
+  ).join('');
+}
+
+function route(){
+  let hash = location.hash.replace('#','') || 'start';
+  const app = document.getElementById('app');
+  let html = '';
+
+  if(hash === 'start'){ html = renderStart(); }
+  else if(hash === 'anliegen'){ html = renderAnliegenOverview(); }
+  else if(hash.startsWith('anliegen-')){
+    const a = byId(anliegen, hash);
+    html = a ? renderAnliegenDetail(a) : renderAnliegenOverview();
+  }
+  else if(hash === 'leistungen'){ html = renderLeistungenOverview(); }
+  else if(hash.startsWith('leistungen-')){
+    const l = byId(leistungen, hash);
+    html = l ? renderLeistungenDetail(l) : renderLeistungenOverview();
+  }
+  else if(hash === 'praxis'){ html = renderPraxis(); }
+  else if(hash === 'patienteninfos' || hash.startsWith('patienteninfos-')){
+    html = renderPatienteninfos();
+  }
+  else { html = renderStart(); hash = 'start'; }
+
+  app.innerHTML = html;
+  renderNav(topLevelOf(hash));
+  renderBreadcrumb(hash);
+  document.getElementById('pageid').textContent = '#' + hash;
+
+  if(hash.startsWith('patienteninfos-')){
+    const el = document.getElementById(hash);
+    if(el) setTimeout(()=> el.scrollIntoView({behavior:'instant', block:'start'}), 0);
+  } else {
+    window.scrollTo(0,0);
+  }
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('DOMContentLoaded', route);
+window.anliegen = anliegen;
+window.leistungen = leistungen;
+window.patienteninfos = patienteninfos;
+window.route = route;
+
+</script>
+</body>
+</html>
